@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIS02 - Disaster Shelter Recommender (Simulation)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Disaster Shelter Recommender</h1>
+    <p class="notice">SIMULATION ONLY. Synthetic data. Not for real emergency guidance.</p>
+  </header>
+
+  <main>
+    <form id="needs-form">
+      <label>Number of people
+        <input type="number" id="people" min="1" value="2" required>
+      </label>
+
+      <label>Do you need wheelchair access?
+        <select id="accessible">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+
+      <label>Traveling with pets?
+        <select id="pets">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+
+      <label>Your area (zone)
+        <select id="zone">
+          <option value="A">Zone A</option>
+          <option value="B">Zone B</option>
+          <option value="C">Zone C</option>
+        </select>
+      </label>
+
+      <button type="submit">Find shelters</button>
+    </form>
+
+    <section>
+      <h2>Recommended shelters</h2>
+      <ol id="results"></ol>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
