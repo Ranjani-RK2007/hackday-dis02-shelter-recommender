@@ -106,3 +106,4 @@ button:hover { background: #163a5a; }
   border-radius: 6px;
   border: 1px solid #ccc;
 }
+#map-section[hidden] { display: none; }
