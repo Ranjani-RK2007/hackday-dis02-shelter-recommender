@@ -48,9 +48,7 @@ function recommend(needs) {
     .sort((a, b) => b.score - a.score)
     .slice(0, 5);
 }
-
 function showOnMap(shelter) {
-  // Show the map section first so Leaflet can measure the container
   mapSection.hidden = false;
 
   if (!map) {
@@ -61,17 +59,22 @@ function showOnMap(shelter) {
     }).addTo(map);
   }
 
-  map.invalidateSize();
-  map.setView([shelter.lat, shelter.lng], 15);
+  // Wait one frame so the now-visible map container has its real size
+  requestAnimationFrame(() => {
+    map.invalidateSize();
+    map.setView([shelter.lat, shelter.lng], 15);
 
-  if (marker) map.removeLayer(marker);
-  marker = L.marker([shelter.lat, shelter.lng]).addTo(map);
-  marker.bindPopup(
-    `<strong>${shelter.name}</strong><br>Zone ${shelter.zone}<br>` +
-    `Available: ${shelter.capacity - shelter.occupied} of ${shelter.capacity}`
-  ).openPopup();
+    if (marker) map.removeLayer(marker);
+    marker = L.marker([shelter.lat, shelter.lng]).addTo(map);
+    marker.bindPopup(
+      `<strong>${shelter.name}</strong><br>Zone ${shelter.zone}<br>` +
+      `Available: ${shelter.capacity - shelter.occupied} of ${shelter.capacity}`
+    ).openPopup();
 
-  mapSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    // Scroll the page so the map's top edge is visible
+    const top = mapSection.getBoundingClientRect().top + window.scrollY - 20;
+    window.scrollTo({ top, behavior: "smooth" });
+  });
 }
 
 function selectCard(card, shelter) {
@@ -79,42 +82,6 @@ function selectCard(card, shelter) {
   card.classList.add("selected");
   selectedCard = card;
   showOnMap(shelter);
-}
-
-function render(list) {
-  results.innerHTML = "";
-  selectedCard = null;
-
-  if (list.length === 0) {
-    results.innerHTML = '<li class="empty">No suitable shelters found with these needs.</li>';
-    return;
-  }
-
-  list.forEach(({ shelter, score }) => {
-    const available = shelter.capacity - shelter.occupied;
-    const li = document.createElement("li");
-    li.className = "card";
-    li.tabIndex = 0;
-    li.setAttribute("role", "button");
-    li.setAttribute("aria-label", `Show ${shelter.name} on map`);
-    li.innerHTML = `
-      <h3>${shelter.name} (Zone ${shelter.zone})</h3>
-      <p>Available space: ${available} of ${shelter.capacity}</p>
-      <p>Distance: ${shelter.distanceKm} km</p>
-      <p>Facilities: ${shelter.facilities.join(", ")}</p>
-      <p class="score">Match score: ${score}</p>
-    `;
-
-    li.addEventListener("click", () => selectCard(li, shelter));
-    li.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        selectCard(li, shelter);
-      }
-    });
-
-    results.appendChild(li);
-  });
 }
 
 form.addEventListener("submit", (event) => {
