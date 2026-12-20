@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DIS02 - Disaster Shelter Recommender (Simulation)</title>
   <link rel="stylesheet" href="style.css">
+  <!-- Leaflet map library -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 </head>
 <body>
   <header>
@@ -13,6 +15,19 @@
   </header>
 
   <main>
+    <section class="safety">
+      <h2>Safety measures</h2>
+      <ul>
+        <li>Follow instructions from your local authorities and emergency services.</li>
+        <li>Know your zone and the evacuation routes near your home.</li>
+        <li>Pack a bag with water, medicines, important documents, a phone charger, and a torch.</li>
+        <li>Travel early, on foot or by the safest route, and avoid flooded roads.</li>
+        <li>Check that the shelter is open and has space before you go.</li>
+        <li>Keep children close and bring any pets' food, leash, and carrier.</li>
+        <li>If you cannot leave safely, stay indoors, away from windows, and call your local emergency number.</li>
+      </ul>
+    </section>
+
     <form id="needs-form">
       <label>Number of people
         <input type="number" id="people" min="1" value="2" required>
@@ -45,10 +60,18 @@
 
     <section>
       <h2>Recommended shelters</h2>
+      <p class="hint">Click a shelter to see its location on the map.</p>
       <ol id="results"></ol>
+    </section>
+
+    <section id="map-section" hidden>
+      <h2>Shelter location</h2>
+      <div id="map"></div>
     </section>
   </main>
 
+  <!-- Leaflet map library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
